@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Amelia 💖</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        #noBtn {
+            background-color: #f1f1f1;
+            color: #666;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 1;
+            animation: float 4s linear forwards;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .success-content h1 {
+            font-size: 3rem;
+            animation: scaleIn 0.5s ease-out;
+            margin-bottom: 10px;
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div id="quiz">
+            <h1>Dear Amelia, 💖</h1>
+            <p>
+                You already have my whole heart, but I wanted to ask properly: 🥺🌷<br><br>
+                <strong>Will you be my Valentine? ✨</strong><br><br>
+                Can't wait to spoil you on the 14th... and for the rest of our life. 🥰💗
+            </p>
+            <div class="btn-container">
+                <button id="yesBtn" onclick="celebrate()">Yes!</button>
+                <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        let moveCount = 0;
+
+        function moveButton() {
+            if (moveCount === 0) {
+                noBtn.style.position = 'fixed';
+                noBtn.style.zIndex = '999';
+            }
+
+            moveCount++;
+
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+
+            const currentScale = 1 + (moveCount * 0.15);
+            yesBtn.style.transform = `scale(${currentScale})`;
+            
+            if(moveCount === 3) noBtn.innerText = "Are you sure?";
+            if(moveCount === 5) noBtn.innerText = "Try harder! 😂";
+            if(moveCount === 10) noBtn.innerText = "Just click Yes!";
+        }
+
+        function celebrate() {
+            const card = document.getElementById('mainCard');
+            noBtn.style.display = 'none';
+            
+            card.innerHTML = `
+                <div class="success-content">
+                    <h1>YAY! 🥰</h1>
+                    <p style="font-size: 1.2rem; color: #d63384; font-weight: bold;">
+                        I'm the luckiest person in the world to have you. 
+                        I love you more than words can say! 💖
+                    </p>
+                    <p style="font-size: 3rem;">🌹✨💍</p>
+                </div>
+            `;
+
+            setInterval(createHeart, 100);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
